@@ -33,5 +33,5 @@ cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=86
 
 ## Using this as a starter
 
-1. Rename `project(cuda_template ...)` in `CMakeLists.txt`. Rename the `cuda_template` namespace and the `include/cuda_template/` directory to match.
+1. Rename `project(cuda_template ...)` and `add_executable(cuda_template ...)` in `CMakeLists.txt`. Rename the `cuda_template` namespace and the `include/cuda_template/` directory to match.
 2. Replace the sample kernels in `src/` and `include/cuda_template/` with your own. Keep the header-declares-launcher / source-defines-kernel split.
