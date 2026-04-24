@@ -1,11 +1,19 @@
-# Default GPU architecture to the one present on the build machine
-# unless the user has explicitly overridden it on the configure line.
-# Must come before project() so CMake picks it up during CUDA toolchain detection.
+cmake_minimum_required(VERSION 3.20)
+
+# Default GPU architecture to the one present on the build machine. The
+# "native" keyword requires CMake >= 3.24; on older CMake the user must pass
+# -DCMAKE_CUDA_ARCHITECTURES=<sm> explicitly. Must come before project() so
+# CMake picks it up during CUDA toolchain detection.
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
-  set(CMAKE_CUDA_ARCHITECTURES native)
+  if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.24)
+    set(CMAKE_CUDA_ARCHITECTURES native)
+  else()
+    message(FATAL_ERROR
+      "CMake ${CMAKE_VERSION} does not support CMAKE_CUDA_ARCHITECTURES=native. "
+      "Pass -DCMAKE_CUDA_ARCHITECTURES=<sm> (e.g. 86) or upgrade to CMake >= 3.24.")
+  endif()
 endif()
 
-cmake_minimum_required(VERSION 3.24)
 project(cuda_template LANGUAGES CXX CUDA)
 
 set(CMAKE_CXX_STANDARD 17)
