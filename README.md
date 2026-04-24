@@ -6,7 +6,7 @@ A minimal CUDA C++ starter: CMake build, a couple of sample kernels, and a tiny 
 
 - Linux
 - CUDA Toolkit ≥ 12.0
-- CMake ≥ 3.20 (≥ 3.24 if you want `CMAKE_CUDA_ARCHITECTURES=native` auto-detection; otherwise pass `-DCMAKE_CUDA_ARCHITECTURES=<sm>` yourself)
+- CMake ≥ 3.20. On 3.24+ the default arch is `native` (auto-detected from the build machine's GPU); on 3.20–3.23 the default is `sm_80` (Ampere). Either way you can override with `-DCMAKE_CUDA_ARCHITECTURES=<sm>`.
 - A C++17 host compiler (GCC or Clang)
 - An NVIDIA GPU visible to `nvidia-smi` (the default build targets the current machine's compute capability)
 

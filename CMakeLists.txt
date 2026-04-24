@@ -8,9 +8,7 @@ if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
   if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.24)
     set(CMAKE_CUDA_ARCHITECTURES native)
   else()
-    message(FATAL_ERROR
-      "CMake ${CMAKE_VERSION} does not support CMAKE_CUDA_ARCHITECTURES=native. "
-      "Pass -DCMAKE_CUDA_ARCHITECTURES=<sm> (e.g. 86) or upgrade to CMake >= 3.24.")
+    set(CMAKE_CUDA_ARCHITECTURES 80)
   endif()
 endif()
 

@@ -46,7 +46,7 @@ Rationale: public kernel launchers are declared in `.cuh` headers under a namesp
 
 ## Build System
 
-- **Tooling:** CMake ≥ 3.20. `CMAKE_CUDA_ARCHITECTURES=native` auto-detection requires CMake ≥ 3.24; on 3.20–3.23 the user must pass `-DCMAKE_CUDA_ARCHITECTURES=<sm>` explicitly (the CMakeLists emits a `FATAL_ERROR` in that case if no value is set).
+- **Tooling:** CMake ≥ 3.20. On 3.24+ `CMAKE_CUDA_ARCHITECTURES` defaults to `native` (auto-detected); on 3.20–3.23 it defaults to `80` (Ampere). Either can be overridden via `-DCMAKE_CUDA_ARCHITECTURES=<sm>`.
 - **Project declaration:** `project(cuda_template LANGUAGES CXX CUDA)`.
 - **Standards:** `CMAKE_CXX_STANDARD=17`, `CMAKE_CUDA_STANDARD=17`, both with `STANDARD_REQUIRED=ON` and `EXTENSIONS=OFF`.
 - **Architectures:** default to `native`, but skip the assignment if the user already passed `-DCMAKE_CUDA_ARCHITECTURES=...`:
@@ -155,7 +155,7 @@ No RAII, no smart pointers, no custom allocators — raw pointers and manual cle
 
 Three short sections:
 
-1. **Requirements** — Linux, CUDA Toolkit ≥ 12.0, CMake ≥ 3.20 (≥ 3.24 for `native` auto-detection), a C++17 host compiler, and an NVIDIA GPU visible to `nvidia-smi`.
+1. **Requirements** — Linux, CUDA Toolkit ≥ 12.0, CMake ≥ 3.20 (≥ 3.24 for `native` auto-detection; otherwise defaults to sm_80), a C++17 host compiler, and an NVIDIA GPU visible to `nvidia-smi`.
 2. **Build & run** — the two-command recipe, plus one line on overriding architectures: `cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=86`.
 3. **Using this as a starter** — two bullets:
    - Rename `project(cuda_template ...)` in `CMakeLists.txt` and rename the `cuda_template` namespace and `include/cuda_template/` directory to match the new project.
