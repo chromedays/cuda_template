@@ -3,6 +3,7 @@
 #include <cuda_runtime.h>
 
 #include <cuda_template/cuda_check.cuh>
+#include <cuda_template/reduction.cuh>
 #include <cuda_template/vector_add.cuh>
 
 int main() {
@@ -21,21 +22,25 @@ int main() {
   float* d_a = nullptr;
   float* d_b = nullptr;
   float* d_c = nullptr;
+  float* d_sum = nullptr;
   CUDA_CHECK(cudaMalloc(&d_a, bytes));
   CUDA_CHECK(cudaMalloc(&d_b, bytes));
   CUDA_CHECK(cudaMalloc(&d_c, bytes));
+  CUDA_CHECK(cudaMalloc(&d_sum, sizeof(float)));
 
   CUDA_CHECK(cudaMemcpy(d_a, h_a.data(), bytes, cudaMemcpyHostToDevice));
   CUDA_CHECK(cudaMemcpy(d_b, h_b.data(), bytes, cudaMemcpyHostToDevice));
 
   cuda_template::launch_vector_add(d_a, d_b, d_c, n);
+  cuda_template::launch_sum_reduce(d_c, d_sum, n);
   CUDA_CHECK(cudaDeviceSynchronize());
 
-  // Spot-check the first element to confirm the kernel ran.
-  float first = 0.0f;
-  CUDA_CHECK(cudaMemcpy(&first, d_c, sizeof(float), cudaMemcpyDeviceToHost));
-  std::printf("vector_add: c[0] = %.1f (expected 3.0)\n", first);
+  float sum = 0.0f;
+  CUDA_CHECK(cudaMemcpy(&sum, d_sum, sizeof(float), cudaMemcpyDeviceToHost));
+  std::printf("sum_reduce: %.1f (expected %.1f)\n",
+              sum, 3.0f * static_cast<float>(n));
 
+  CUDA_CHECK(cudaFree(d_sum));
   CUDA_CHECK(cudaFree(d_c));
   CUDA_CHECK(cudaFree(d_b));
   CUDA_CHECK(cudaFree(d_a));
