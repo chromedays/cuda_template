@@ -18,5 +18,6 @@ set(CMAKE_CUDA_EXTENSIONS OFF)
 
 add_executable(cuda_template
   src/main.cu
+  src/vector_add.cu
 )
 target_include_directories(cuda_template PUBLIC include)
