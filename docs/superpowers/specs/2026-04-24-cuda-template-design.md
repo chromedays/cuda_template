@@ -106,7 +106,7 @@ void launch_sum_reduce(const float* d_in, float* d_out, int n,
 1. First pass: each block reduces `block_size` inputs into one partial sum in a scratch buffer, using shared memory with sequential addressing (no bank conflicts).
 2. Second pass: a single block reduces the partials into `d_out[0]`.
 
-The launcher allocates the scratch buffer internally via `cudaMalloc` / `cudaFree`. Readability is prioritized over cleverness — no warp-shuffle or cooperative-groups tricks.
+The launcher allocates the scratch buffer internally via stream-ordered `cudaMallocAsync` / `cudaFreeAsync` (updated from the original `cudaMalloc` / `cudaFree` during implementation so the allocation obeys the caller's stream). Readability is prioritized over cleverness — no warp-shuffle or cooperative-groups tricks.
 
 ## Error Handling
 
